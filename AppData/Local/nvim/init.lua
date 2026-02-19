@@ -1,6 +1,9 @@
 -- Map leader
 vim.g.mapleader = " "
 
+-- Plugin manager lazy
+require("config.lazy")
+
 -- Line numbers.
 vim.opt.nu = true
 
@@ -35,6 +38,7 @@ vim.opt.smartcase = true
 
 -- set colorscheme
 vim.opt.termguicolors = true
+vim.cmd.colorscheme("tokyonight")
 
 -- set os clipboard
 vim.opt.clipboard = "unnamedplus"
