@@ -4,15 +4,12 @@ return {
         tag = '0.1.8',
         dependencies = {
             'nvim-lua/plenary.nvim',
-            'nvim-telescope/telescope-fzy-native.nvim'
+            { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' }
         },
         config = function()
             require('telescope').setup {
                 extensions = {
-		    fzy_native = {
-		        override_generic_sorter = false,
-			override_file_sorter = true,
-		    }
+                    fzf = {}
                 },
                 pickers = {
                     find_files = {
@@ -21,7 +18,7 @@ return {
                 }
             }
 
-            require('telescope').load_extension('fzy_native')
+            require('telescope').load_extension('fzf')
 
             --vim.keymap.set("n", "<leader>f", function()
             --    local is_git = os.execute('git rev-parse --is-inside-work-tree') == 0
